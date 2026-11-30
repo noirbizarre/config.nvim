@@ -123,61 +123,6 @@ return {
         opts_extend = { "sources.default" },
     },
     {
-        "philosofonusus/ecolog.nvim",
-        branch = "v1",
-        keys = {
-            { "<leader>eg", "<cmd>EcologGoto<cr>", desc = "Go to env file" },
-            { "<leader>ep", "<cmd>EcologPeek<cr>", desc = "Ecolog peek variable" },
-            { "<leader>es", "<cmd>EcologSelect<cr>", desc = "Switch env file" },
-            { "<leader>ke", "<cmd>EcologSnacks<cr>", desc = "Environment variable picker" },
-        },
-        -- Lazy loading is done internally
-        lazy = false,
-        opts = {
-            load_shell = {
-                enabled = true, -- Enable shell variable loading
-                override = false, -- When false, .env files take precedence over shell variables
-                filter = function(key, value)
-                    --- Filter out shell variables that start with '__'
-                    return key:match("^__") == nil
-                end,
-            },
-            integrations = {
-                blink_cmp = true,
-                snacks = {
-                    shelter = {
-                        mask_on_copy = false, -- Whether to mask values when copying
-                    },
-                    keys = {
-                        copy_value = "<C-y>", -- Copy variable value to clipboard
-                        copy_name = "<C-u>", -- Copy variable name to clipboard
-                        append_value = "<C-a>", -- Append value at cursor position
-                        append_name = "<CR>", -- Append name at cursor position
-                    },
-                },
-            },
-            -- Enables shelter mode for sensitive values
-            shelter = {
-                configuration = {
-                    mask_char = "•", -- Character used for masking
-                    default_mode = "none",
-                    patterns = {
-                        ["*_TOKEN"] = "partial", -- Always fully mask TOKEN variables
-                        ["*_API_KEY"] = "partial", -- Use partial masking for API keys
-                    },
-                },
-                modules = { --- Mask values in
-                    cmp = true,
-                    peek = false,
-                    files = false,
-                    snacks = true,
-                    snacks_previewer = true,
-                },
-            },
-            path = vim.fn.getcwd(), -- Path to search for .env files
-        },
-    },
-    {
         "windwp/nvim-autopairs",
         event = "InsertEnter",
         opts = {}, -- this is equalent to setup({}) function

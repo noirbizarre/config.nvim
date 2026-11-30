@@ -129,4 +129,28 @@ return {
             -- your configuration
         },
     },
+    {
+        "zeybek/camouflage.nvim",
+        event = { "BufReadPre", "BufNewFile" },
+        keys = {
+            { "<leader>umt", "<cmd>CamouflageToggle<cr>", desc = "Toggle Camouflage" },
+            { "<leader>umr", "<cmd>CamouflageReveal<cr>", desc = "Reveal Line" },
+            { "<leader>umf", "<cmd>CamouflageFollowCursor<cr>", desc = "Follow Cursor" },
+        },
+        opts = {
+            enabled = false,
+            style = "text",
+            hidden_text = "••••••",
+            policy = {
+                rules = {
+                    {
+                        id = "ignore-env-assign",
+                        action = "ignore",
+                        value_prefix = "$",
+                        parser = "env",
+                    },
+                },
+            },
+        },
+    },
 }

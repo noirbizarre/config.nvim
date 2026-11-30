@@ -11,5 +11,5 @@ charset = utf-8
 trim_trailing_whitespace = false
 insert_final_newline = true
 
-[*.{yml,yaml,json}]
+[*.{yml,yaml,json,toml}]
 indent_size = 2

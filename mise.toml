@@ -1,0 +1,10 @@
+[settings]
+lockfile = true
+
+[tools]
+prek = "latest"
+
+[hooks]
+postinstall = [
+  "prek install",
+]

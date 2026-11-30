@@ -9,8 +9,9 @@ vim.filetype.add({
         [".*/%.alias%.d/.+%.alias"] = "sh",
         [".*/%.env%.d/.+%.path"] = "sh",
         [".*/%.config/tmux/.+%.conf"] = "tmux",
-        -- ["%.env%.[%w_.-]+"] = "sh",
-        [".*/.+%.secret"] = "sh",
+        -- [".*/%.env%.[%w_.-]+"] = "sh",
+        [".*/.*%.env"] = "sh",
+        [".*/.*%.secret%.env"] = "sh",
     },
 })
 

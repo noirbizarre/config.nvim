@@ -1,10 +1,12 @@
 # default_install_hook_types = ["pre-commit", "commit-msg"]
 
 # Generators own these bytes; hooks must not rewrite release output or lockfiles.
-exclude = { glob = [
-  "*.lock",
-  "lazy-lock.json",
-] }
+exclude = {
+  glob = [
+    "*.lock",
+    "lazy-lock.json",
+  ]
+}
 
 [[repos]]
 repo = "builtin"
@@ -14,9 +16,7 @@ hooks = [
   { id = "check-yaml" },
   { id = "check-json" },
   # Rust files are excluded because `cargo fmt` below already owns their final newline
-  { id = "end-of-file-fixer", exclude_types = [
-    "lua",
-  ] },
+  { id = "end-of-file-fixer", exclude_types = ["lua"] },
   { id = "mixed-line-ending" },
   { id = "trailing-whitespace" },
 ]
@@ -40,14 +40,14 @@ hooks = [
 ]
 
 [[repos]]
-repo  = "https://github.com/editorconfig-checker/editorconfig-checker"
-rev   = "v4.0.2"
+repo = "https://github.com/editorconfig-checker/editorconfig-checker"
+rev = "v4.0.2"
 hooks = [{ id = "editorconfig-checker", exclude_types = ["markdown", "lua"] }]
 
 [[repos]]
-repo  = "https://github.com/JohnnyMorganz/StyLua"
-rev   = "v2.3.1"
-hooks = [{ id = "stylua" }]
+repo = "https://github.com/JohnnyMorganz/StyLua"
+rev = "v2.3.1"
+hooks = [{ id = "stylua-github" }]
 
 # --- project-specific hooks --------------------------------------------------
 #
@@ -55,10 +55,10 @@ hooks = [{ id = "stylua" }]
 # The template owns everything above it and will keep updating it.
 # Everything here is yours, and Git's 3-way merge preserves it across `git tpl update`.
 
-# Taplo predates the template attachment; retain canonical TOML formatting.
 [[repos]]
-repo = "https://github.com/ComPWA/taplo-pre-commit"
-rev = "v0.9.3"
+repo = "https://github.com/tombi-toml/tombi-pre-commit"
+rev = "v1.11.3"
 hooks = [
-  { id = "taplo-format" },
+  { id = "tombi-format" },
+  { id = "tombi-lint" },
 ]

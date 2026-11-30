@@ -1,0 +1,4 @@
+# https://tombi-toml.github.io/tombi/latest/docs/configuration/
+
+[format.rules]
+line-width = 100

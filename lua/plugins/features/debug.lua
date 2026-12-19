@@ -187,7 +187,18 @@ return {
             local dap, dv = require("dap"), require("dap-view")
 
             -- Compat with VSCode JSONC-based launch.json
-            require("dap.ext.vscode").json_decode = require("json5").parse
+            local ok, json5 = pcall(require, "json5")
+            if ok then
+                require("dap.ext.vscode").json_decode = json5.parse
+            else
+                vim.notify(
+                    "json5 module not found, falling back to vim.json (trailing commas unsupported)",
+                    vim.log.levels.WARN
+                )
+                require("dap.ext.vscode").json_decode = function(str)
+                    return vim.json.decode(str, { skip_comments = true })
+                end
+            end
 
             -- Better gutter signs
             vim.api.nvim_set_hl(0, "DapBreakpoint", { ctermbg = 0, fg = "#993939" }) --, bg='#31353f' })

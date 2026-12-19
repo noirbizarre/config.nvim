@@ -5,9 +5,9 @@ return {
         "noirbizarre/ensure.nvim",
         opts = {
             linters = { markdown = "vale" },
-            formatters = { markdown = "markdownlint-cli2" },
+            formatters = { markdown = "rumdl" },
             lsp = {
-                enable = { "marksman" },
+                enable = { "markdown_oxide" },
             },
         },
     },
@@ -112,12 +112,12 @@ return {
             markdown_inline = {
                 hyperlinks = {
                     default = {
-                        hl = "@markup.link.label.markown_inline",
+                        hl = "@markup.link.label.markdown_inline",
                     },
                 },
                 images = {
                     default = {
-                        hl = "@markup.link.label.markown_inline",
+                        hl = "@markup.link.label.markdown_inline",
                     },
                 },
                 inline_codes = {

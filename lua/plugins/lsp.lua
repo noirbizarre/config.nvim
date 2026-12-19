@@ -100,9 +100,9 @@ return {
             local icons = require("lib.ui.icons")
 
             -- Exclude big directories from being watched
+            -- Neovim 0.13+: `_poll_exclude_pattern` is a list of glob strings
             for _, pattern in ipairs(files.always_excluded) do
-                vim.lsp._watchfiles._poll_exclude_pattern = vim.lsp._watchfiles._poll_exclude_pattern
-                    + vim.glob.to_lpeg(pattern)
+                table.insert(vim.lsp._watchfiles._poll_exclude_pattern, pattern)
             end
 
             vim.diagnostic.config({
